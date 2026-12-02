@@ -7,7 +7,7 @@ import sys
 
 import yt_dlp
 
-from youtube_to_mp3.downloader import download_playlist_audio, run_interactive
+from dag_template_python.downloader import download_playlist_audio, run_interactive
 
 
 def build_parser() -> argparse.ArgumentParser:
