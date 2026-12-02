@@ -1,28 +1,23 @@
 [project]
-name = "dag-template-python"
+name = "youtube-to-mp3"
 version = "0.1.0"
-description = "A production-minded Python project template managed with uv."
+description = "A command-line utility to download YouTube playlists as MP3 audio."
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = ["yt-dlp>=2025.1.15"]
 
 [project.scripts]
-dag-template-python = "dag_template_python.cli:main"
+youtube-to-mp3 = "youtube_to_mp3.cli:main"
 
 [dependency-groups]
-dev = [
-    "mypy>=1.13.0",
-    "pytest>=8.3.0",
-    "pytest-cov>=6.0.0",
-    "ruff>=0.8.0",
-]
+dev = ["mypy>=1.13.0", "pytest>=8.3.0", "pytest-cov>=6.0.0", "ruff>=0.8.0"]
 
 [build-system]
 requires = ["hatchling>=1.26.0"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/dag_template_python"]
+packages = ["src/youtube_to_mp3"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -30,7 +25,7 @@ addopts = ["-ra", "--strict-config", "--strict-markers"]
 
 [tool.coverage.run]
 branch = true
-source = ["dag_template_python"]
+source = ["youtube_to_mp3"]
 omit = ["*/__init__.py"]
 
 [tool.coverage.report]
@@ -44,10 +39,7 @@ target-version = "py312"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
-select = [
-    "E", "F", "I", "UP", "B", "SIM", "C4", "PTH",
-    "ARG", "RUF", "D",
-]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "PTH", "ARG", "RUF", "D"]
 ignore = ["D100", "D104"]
 
 [tool.ruff.lint.pydocstyle]
@@ -61,5 +53,5 @@ indent-style = "space"
 python_version = "3.12"
 strict = true
 mypy_path = "src"
-packages = ["dag_template_python"]
+packages = ["youtube_to_mp3"]
 warn_unreachable = true
