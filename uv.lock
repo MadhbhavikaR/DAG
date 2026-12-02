@@ -1,0 +1,9 @@
+version = 1
+revision = 3
+requires-python = ">=3.12"
+
+[[package]]
+name = "yt-dlp"
+version = "2025.11.12"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/source/y/yt-dlp/yt_dlp-2025.11.12.tar.gz", hash = "sha256:0f8d1f00a8f276ab9f72d3d6d21f06ef8de56e9cb2269a194ee2b7e3d07b5012", size = 3276000 }
