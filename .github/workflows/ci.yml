@@ -1,41 +1,58 @@
-name: CI
+name: YouTube-to-MP3 CI
 
 on:
   push:
-    branches: ["YouTube-to-MP3"]
+    branches:
+      - YouTube-to-MP3
   pull_request:
-    branches: ["main"]
+    branches:
+      - YouTube-to-MP3
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: youtube-to-mp3-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   quality:
-    name: Quality checks
+    name: Python quality and tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
       - name: Install uv
         uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version-file: .python-version
-      - name: Install project and development dependencies
-        run: uv sync --all-groups
+          python-version: "3.12"
+
+      - name: Resolve and install dependencies
+        run: |
+          uv lock
+          uv sync --all-groups --locked
+
       - name: Check formatting
         run: uv run ruff format --check .
+
       - name: Lint
         run: uv run ruff check .
+
       - name: Type check
         run: uv run mypy
-      - name: Test with coverage
+
+      - name: Run tests with coverage
         run: uv run pytest --cov --cov-report=term-missing
