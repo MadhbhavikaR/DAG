@@ -1,18 +1,13 @@
-"""Tests for the example CLI."""
+"""Tests for the YouTube-to-MP3 CLI."""
+
+from youtube_to_mp3.downloader import _looks_like_youtube_url
 
 
-def test_package_imports() -> None:
-    """The package should expose a version."""
-    from dag_template_python import __version__
-
-    assert __version__ == "0.1.0"
+def test_youtube_url_is_recognized() -> None:
+    """Recognize YouTube playlist URLs."""
+    assert _looks_like_youtube_url("https://www.youtube.com/playlist?list=abc")
 
 
-def test_main(capsys) -> None:
-    """The CLI should print a helpful greeting."""
-    from dag_template_python.cli import main
-
-    main()
-
-    captured = capsys.readouterr()
-    assert captured.out == "Hello from dag-template-python!\n"
+def test_unrelated_url_is_rejected() -> None:
+    """Reject URLs outside YouTube domains."""
+    assert not _looks_like_youtube_url("https://example.com")
