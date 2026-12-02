@@ -1,36 +1,33 @@
-# Python
+# Python and build output
 __pycache__/
 *.py[cod]
-*$py.class
 *.egg-info/
-.eggs/
 dist/
 build/
 .Python
 
-# Virtual environments
+# Virtual environments and caches
 .venv/
 venv/
-ENV/
-
-# Tool caches and coverage
 .ruff_cache/
 .mypy_cache/
 .pytest_cache/
-.coverage
-.coverage.*
+.coverage*
 htmlcov/
 coverage.xml
 
-# Editors and operating systems
+# Local configuration
+.env
+.env.*
+!.env.example
 .idea/
 .vscode/
 .DS_Store
 Thumbs.db
 
-# Local environment
-.env
-.env.*
-!.env.example
+# Downloader output and partial files
+downloads/
+*.part
+*.ytdl
 
 # Keep uv.lock committed for reproducible application environments.
