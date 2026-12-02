@@ -1,79 +1,81 @@
-# DAG Template Python
+# YouTube-to-MP3
 
-A reusable Python project template using [uv](https://docs.astral.sh/uv/) for dependency and environment management, Ruff for formatting and linting, mypy for static type checking, and pytest for testing.
+A Python 3.12+ command-line utility that downloads audio from a YouTube playlist and converts it to MP3 using [yt-dlp](https://github.com/yt-dlp/yt-dlp) and FFmpeg.
+
+## Features
+
+- Download audio from YouTube and YouTube Music playlists.
+- Convert extracted audio to MP3 at 128, 192, 256, or 320 kbps.
+- Skip unavailable entries and resume partial downloads when supported.
+- Display playlist metadata and download progress.
+- Choose an output directory.
+- Use interactive prompts or command-line arguments.
 
 ## Requirements
 
 - Python 3.12+
 - [uv](https://docs.astral.sh/uv/getting-started/installation/)
+- [FFmpeg](https://ffmpeg.org/download.html), available on your system PATH
 - Git
 
-## Get started
+Use this utility only for content you own, have permission to download, or are otherwise legally entitled to access. Respect YouTube's Terms of Service and applicable copyright law.
+
+## Installation
 
 ```bash
 git clone https://github.com/MadhbhavikaR/DAG.git
 cd DAG
-git switch DAG-Template-Python
+git switch YouTube-to-MP3
 uv sync --all-groups
-uv run python -m dag_template_python.cli
 ```
 
-The template branch is named `DAG-Template-Python`. When using this repository as a starting point for a new project, rename the project in `pyproject.toml`, update the package directory under `src/`, and update the wheel package configuration and tests accordingly.
+## Usage
 
-## Project layout
+Interactive mode:
 
-```text
-.
-├── .github/
-│   ├── pull_request_template.md
-│   └── workflows/
-│       ├── ci.yml
-│       └── release.yml
-├── src/
-│   └── dag_template_python/
-│       ├── __init__.py
-│       └── cli.py
-├── tests/
-│   └── test_cli.py
-├── .python-version
-├── pyproject.toml
-└── README.md
+```bash
+uv run youtube-to-mp3
 ```
 
-## Development commands
+Direct URL:
+
+```bash
+uv run youtube-to-mp3 "https://www.youtube.com/playlist?list=PLAYLIST_ID"
+```
+
+Choose output and bitrate:
+
+```bash
+uv run youtube-to-mp3 "https://www.youtube.com/playlist?list=PLAYLIST_ID" --output ./music --quality 320
+```
+
+Default output is `downloads/`; default bitrate is 192 kbps.
+
+## Development
 
 ```bash
 uv sync --all-groups
-uv run python -m dag_template_python.cli
 uv run ruff format .
 uv run ruff format --check .
 uv run ruff check .
-uv run ruff check --fix .
 uv run mypy
 uv run pytest --cov --cov-report=term-missing
 ```
 
-CI runs formatting checks, linting, strict mypy checks, and tests with coverage on pushes and pull requests. Keep `uv.lock` committed for applications so local and CI dependency resolution stays reproducible; generate it with `uv lock` and commit it alongside dependency changes.
+The branch follows the DAG Python template's `src/` package layout, strict mypy configuration, Ruff checks, pytest coverage gate, and reproducible `uv.lock` policy.
 
 ## Releases
 
-Pushing a tag matching `DAG-Template-Python_X.Y.Z` automatically creates a GitHub Release with generated release notes. The workflow accepts stable semantic versions only: three numeric components, no leading zeroes except for zero itself, and no `v` prefix.
+A tag matching `YouTube-to-MP3_X.Y.Z` creates a GitHub Release with generated release notes. Use a stable semantic version with three numeric components, no leading zeroes except for zero itself, and no `v` prefix.
 
 ```bash
-git switch DAG-Template-Python
-git pull --ff-only
 uv run pytest
-git tag -a DAG-Template-Python_1.0.0 -m "Release 1.0.0"
-git push origin DAG-Template-Python_1.0.0
+git tag -a YouTube-to-MP3_1.0.0 -m "Release 1.0.0"
+git push origin YouTube-to-MP3_1.0.0
 ```
 
-The tag must point to the commit you want to release. The workflow validates the tag and uses GitHub's CLI to publish the release. The workflow requires the repository Actions token to have contents write permission.
+The tag must point to the intended release commit. GitHub Actions requires contents write permission to publish the release.
 
-## Quality principles
+## License
 
-- Keep application code in `src/` so tests exercise the installed package layout.
-- Declare runtime dependencies in `[project].dependencies` and developer tools in `[dependency-groups].dev`.
-- Commit `uv.lock` for reproducible application environments.
-- Add tests for new behavior and keep meaningful coverage.
-- Keep type annotations explicit and run formatting, linting, and type checks before pushing.
-- Never commit secrets; use GitHub Actions secrets for credentials.
+This project inherits the repository's MIT license.
