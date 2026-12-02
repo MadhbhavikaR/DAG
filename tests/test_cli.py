@@ -5,7 +5,7 @@ from typing import Any
 
 import pytest
 
-from dag_template_python.downloader import (
+from youtube_to_mp3.downloader import (
     _looks_like_youtube_url,
     download_playlist_audio,
     print_progress,
@@ -49,7 +49,7 @@ def test_download_accepts_supported_quality(
         def download(self, urls: list[str]) -> None:
             return None
 
-    monkeypatch.setattr("dag_template_python.downloader.yt_dlp.YoutubeDL", FakeYoutubeDL)
+    monkeypatch.setattr("youtube_to_mp3.downloader.yt_dlp.YoutubeDL", FakeYoutubeDL)
     assert download_playlist_audio(
         "https://www.youtube.com/playlist?list=abc", tmp_path, quality=quality
     ) == 1
