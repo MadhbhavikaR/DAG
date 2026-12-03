@@ -67,10 +67,10 @@
 - [ ] Confirm target RTSP URI convention, port, channel numbering and profile suffixes on the exact NVR firmware.
 - [ ] Verify RTSP Digest authentication and TCP interleaved transport on the target NVR.
 - [ ] Select a credential-safe authentication mechanism; never put secrets in URI or process arguments.
-- [ ] Define a bounded session policy (default maximum 1 active stream) and reject excess session requests.
-- [ ] Implement explicit session states, cancellation and deterministic release; do not add a live backend before the hardware gate is met.
+- [x] Define a transport-neutral bounded session policy (default maximum 1 active stream) and reject excess session requests (ADR-0004; CI execution pending).
+- [x] Implement transport-neutral lease states, cancellation/release and deterministic slot cleanup; live backend cancellation remains pending (ADR-0004; CI execution pending).
 - [ ] Enforce bounded frame buffers and read/decode deadlines in the selected backend.
-- [ ] Add mirrored unit tests for session admission, duplicate lease, cancellation, release, limits and failure paths.
+- [x] Add mirrored unit tests for session admission, duplicate lease, cancellation, release, limits and failure paths (tests/nvr/rtsp_session.rs; CI execution pending).
 - [ ] Add mock/failure tests for the selected media adapter.
 - [ ] Add hardware-in-the-loop stream tests after URI/authentication validation.
 - [ ] Measure RSS, CPU, GPU/decoder load, latency and thermal behavior on Jetson.
@@ -78,9 +78,9 @@
 
 ### F-004 iteration 1 — implementation plan
 
-- [ ] Record media-backend research and decision alternatives before selecting GStreamer/FFmpeg.
-- [ ] Add transport-neutral session policy without opening a network connection.
-- [ ] Test hard session limits, lease lifecycle, cancellation and safe error behavior.
+- [x] Record GStreamer/FFmpeg alternatives and evidence gaps; concrete backend selection deferred pending device evidence (DAR-005).
+- [x] Add transport-neutral session policy without opening a network connection (src/nvr/rtsp_session.rs; ADR-0004).
+- [x] Add focused tests for hard session limits, lease lifecycle, cancellation and safe error behavior (execution pending).
 - [ ] Update configuration reference and Quick Start only for behavior actually shipped.
 - [ ] Increment the patch version for this incomplete-feature foundation; increment the minor version only when F-004 is accepted as a complete atomic feature.
 - [ ] Commit and push on this branch only after all locally executable checks pass.

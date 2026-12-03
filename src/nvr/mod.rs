@@ -5,6 +5,7 @@ pub mod credentials;
 pub mod curl_transport;
 pub mod event;
 pub mod framing;
+pub mod rtsp_session;
 
 use std::error::Error;
 use std::fmt::{Display, Formatter};
